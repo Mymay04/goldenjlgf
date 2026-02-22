@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoldenJL Gamefarm</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+}
+
+/* Header */
+header {
+    background-color: #1e2a38;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+nav {
+    background-color: #2c3e50;
+    text-align: center;
+    padding: 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #f1c40f;
+}
+
+/* Sections */
+section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+/* Product Section */
+.product-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.product-card {
+    background-color: white;
+    width: 280px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: scale(1.05);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.product-content {
+    padding: 15px;
+    text-align: left;
+}
+
+.price {
+    color: #e67e22;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+button {
+    padding: 8px 15px;
+    background-color: #1e2a38;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #34495e;
+}
+
+/* Cart Section */
+.cart {
+    background-color: #ecf0f1;
+    padding: 30px;
+    margin-top: 40px;
+}
+
+footer {
+    background-color: #1e2a38;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+@media (max-width: 768px) {
+    .product-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>GoldenJL Gamefarm</h1>
+    <p>Cebu, Philippines</p>
+</header>
+
+<nav>
+    <a href="#products">Products</a>
+    <a href="#cart">Cart</a>
+</nav>
+
+<section id="products">
+    <h2>Our Products</h2>
+
+    <div class="product-container">
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1598514982841-7f4f3c7eca21">
+            <div class="product-content">
+                <h3>Premium Gamefowl</h3>
+                <div class="price">₱8000</div>
+                <p>Top bloodline, strong and healthy breed.</p>
+                <button onclick="addToCart(8000)">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1589927986089-35812388d1b4">
+            <div class="product-content">
+                <h3>Breeding Pair</h3>
+                <div class="price">₱15000</div>
+                <p>Proven genetics, ideal for breeders.</p>
+                <button onclick="addToCart(15000)">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1565452344518-47fafa7cfa8f">
+            <div class="product-content">
+                <h3>Day-old Chicks</h3>
+                <div class="price">₱500</div>
+                <p>Healthy and active chicks.</p>
+                <button onclick="addToCart(500)">Buy Now</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="cart" class="cart">
+    <h2>Shopping Cart</h2>
+    <p>Total Items: <span id="items">0</span></p>
+    <p>Total Price: ₱<span id="total">0</span></p>
+</section>
+
+<footer>
+    © 2026 GoldenJL Gamefarm | School Project
+</footer>
+
+<script>
+let total = 0;
+let items = 0;
+
+function addToCart(price) {
+    total += price;
+    items++;
+
+    document.getElementById("total").innerText = total;
+    document.getElementById("items").innerText = items;
+}
+</script>
+
+</body>
+</html>
